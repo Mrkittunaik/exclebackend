@@ -12,7 +12,8 @@ const ColumnSchema = new mongoose.Schema({
   name: String,
   type: { type: String, enum: ['text', 'number', 'date', 'time', 'choice'] },
   options: [String],
-  color: { type: String, default: '#0FBE8F' } // hex color chosen by the user for this column's header/chip
+  color: { type: String, default: '#0FBE8F' }, // hex color — applied to the FULL column on the actual sheet
+  bold: { type: Boolean, default: false } // "strong text" style — applied to the full column on the sheet too
 }, { _id: false });
 
 // Entries the user created while the Google Sheet was unreachable/disconnected.
@@ -31,6 +32,7 @@ const UserSchema = new mongoose.Schema({
   sheetConnected: { type: Boolean, default: false }, // last known reachability of the sheet
   sheetLastCheckedAt: { type: Date, default: null },
   columns: { type: [ColumnSchema], default: [] },
+  activeSheetTab: { type: String, default: '' }, // name of the currently selected tab within the spreadsheet
   pendingEntries: { type: [PendingEntrySchema], default: [] }, // max 12, enforced in route
   devices: { type: [DeviceSchema], default: [] }, // max 5 enforced in route
   createdAt: { type: Date, default: Date.now }
